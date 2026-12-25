@@ -4,6 +4,9 @@
 **Event:** Convex Build Break — Week 2 (`https://buildbreak.sh`)
 **Deadline:** Sunday, December 27, 2026 at 11:59 PM PT (**Monday, December 28, 2026 at 1:29 PM IST**)
 
+**Public GitHub Repo:** https://github.com/Jayeskumar/pulsedeck-buildbreak  
+**Live URL (GitHub Pages):** https://jayeskumar.github.io/pulsedeck-buildbreak/ — currently the interactive preview mode; it becomes fully live-Convex once `VITE_CONVEX_URL` is set at build time (see Step 3).
+
 ---
 
 ## 1. Verified Week 2 Rules & Criteria (from `https://buildbreak.sh`)
@@ -98,13 +101,25 @@ npx convex env set FIRECRAWL_API_KEY fc-your-firecrawl-key --prod
 ```
 Copy the production Convex URL printed by `npx convex deploy` (e.g. `https://your-slug.convex.cloud`).
 
-### Step 2: Push to a Public GitHub Repository under `https://github.com/Jayeskumar` (~2 minutes)
+### Step 2: Push to a Public GitHub Repository under `https://github.com/Jayeskumar` — DONE
 ```bash
-# Create public repo (via GitHub UI or gh CLI):
-gh repo create Jayeskumar/pulsedeck-buildbreak --public --source=. --remote=origin --push
+# DONE: public repo created and pushed
+# https://github.com/Jayeskumar/pulsedeck-buildbreak
+
+# DONE: GitHub Pages enabled; every push to main rebuilds and deploys dist/
+# via .github/workflows/pages.yml -> https://jayeskumar.github.io/pulsedeck-buildbreak/
 ```
 
-### Step 3: Deploy Frontend to Vercel (or Netlify) (~3 minutes)
+### Step 3: Connect the Frontend to Live Convex (~3 minutes)
+
+The frontend is already live on **GitHub Pages**: https://jayeskumar.github.io/pulsedeck-buildbreak/ (auto-deployed from `main` by `.github/workflows/pages.yml`). To switch it from preview mode to live Convex, the workflow build step already reads the repository variable `VITE_CONVEX_URL` (and optional `VITE_SENTRY_DSN`), so just set it and push any commit to re-deploy:
+
+```bash
+gh variable set VITE_CONVEX_URL --repo Jayeskumar/pulsedeck-buildbreak --body https://your-slug.convex.cloud
+gh workflow run pages.yml --repo Jayeskumar/pulsedeck-buildbreak   # re-deploys Pages with the Convex URL
+```
+
+Alternatively, deploy to Vercel:
 1. Import `Jayeskumar/pulsedeck-buildbreak` in Vercel (Framework: **Vite**, Build Command: `npm run build`, Output Directory: `dist`).
 2. Add environment variables in Vercel:
    - `VITE_CONVEX_URL` = `https://your-slug.convex.cloud` (from Step 1)
@@ -113,9 +128,9 @@ gh repo create Jayeskumar/pulsedeck-buildbreak --public --source=. --remote=orig
 
 ### Step 4: Update `hackathon.md` with Live URLs & Push (~1 minute)
 Open `hackathon.md` at the project root and replace:
-- `**Live app:** not deployed` -> your live Vercel URL
-- `**Repo:** none` -> `https://github.com/Jayeskumar/pulsedeck-buildbreak`
-- `**Frontend:** not deployed` -> `Vercel`
+- `**Live app:**` -> `https://jayeskumar.github.io/pulsedeck-buildbreak/` (DONE)
+- `**Repo:**` -> `https://github.com/Jayeskumar/pulsedeck-buildbreak` (DONE)
+- `**Frontend:**` -> `Other (GitHub Pages, deployed by .github/workflows/pages.yml)` (DONE)
 - `**Convex deployment:** not deployed` -> `https://your-slug.convex.cloud`
 
 Then commit and push:
@@ -129,7 +144,7 @@ git push
 1. Go to **`https://buildbreak.sh`** and sign in.
 2. Click **Submit your app** (for **Week 2**).
 3. Paste:
-   - **Live URL:** your deployed Vercel URL
+   - **Live URL:** `https://jayeskumar.github.io/pulsedeck-buildbreak/` (or the Vercel URL if deployed there)
    - **Public GitHub Repo:** `https://github.com/Jayeskumar/pulsedeck-buildbreak`
    - **Partner Stack:** `convex`, `firecrawl`, `sentry`
    - **Title & Description:** copy from Section 2 above.
