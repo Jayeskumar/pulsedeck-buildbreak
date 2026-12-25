@@ -1,0 +1,33 @@
+{
+  "name": "pulsedeck-buildbreak",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "PulseDeck — Realtime Incident & Release War Room built with Convex, Sentry, and Firecrawl for Convex Build Break Week 2",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc -b && vite build",
+    "preview": "vite preview",
+    "typecheck": "tsc --noEmit",
+    "convex:dev": "npx convex dev",
+    "convex:deploy": "npx convex deploy"
+  },
+  "dependencies": {
+    "@mendable/firecrawl-js": "^1.25.0",
+    "@sentry/react": "^9.12.0",
+    "convex": "^1.23.0",
+    "lucide-react": "^0.511.0",
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.1.4",
+    "@types/node": "^22.15.3",
+    "@types/react": "^19.1.2",
+    "@types/react-dom": "^19.1.2",
+    "@vitejs/plugin-react": "^4.4.1",
+    "tailwindcss": "^4.1.4",
+    "typescript": "^5.8.3",
+    "vite": "^6.3.5"
+  }
+}
